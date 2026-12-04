@@ -1,0 +1,54 @@
+# Step 1: Install tools
+sudo apt install curl -y
+sudo apt install jq -y
+
+# Step 2: Check versions
+curl --version | head -1
+jq --version
+
+# Step 3: Fetch a single post
+curl https://jsonplaceholder.typicode.com/posts/1
+
+# Pretty print JSON
+curl https://jsonplaceholder.typicode.com/posts/1 | jq .
+
+# Show field names
+curl https://jsonplaceholder.typicode.com/posts/1 | jq 'keys'
+
+# Step 4: Count all posts
+curl https://jsonplaceholder.typicode.com/posts | jq length
+
+# Fetch user details
+curl https://jsonplaceholder.typicode.com/users/1 | jq .
+
+# Extract name and email
+curl https://jsonplaceholder.typicode.com/users/1 | jq '.name, .email'
+
+# Fetch comments for post 1
+curl 'https://jsonplaceholder.typicode.com/comments?postId=1' | jq .
+
+# Count comments
+curl 'https://jsonplaceholder.typicode.com/comments?postId=1' | jq length
+
+# Fetch GitHub profile
+curl https://api.github.com/users/YOUR_USERNAME | jq '.name, .public_repos, .followers'
+
+# Step 5: Save API data
+curl https://jsonplaceholder.typicode.com/users > users.json
+
+# Display JSON
+cat users.json | jq .
+
+# Extract all names
+cat users.json | jq '.[].name'
+
+# Extract name and city
+cat users.json | jq '.[] | {name: .name, city: .address.city}'
+
+# Count users from Gwenborough
+cat users.json | jq '[.[] | select(.address.city=="Gwenborough")] | length'
+
+# Step 6: Commit and push
+git add users.json
+git commit -m "data: add sample API response"
+git push
