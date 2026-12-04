@@ -1,0 +1,39 @@
+cd ~/cse103_lab/LAB3/my_first_repo
+
+echo 'print("Hello, Git!")' > main.py
+
+echo '# My First Repository' > README.md
+
+git status
+git add .
+
+git status
+
+git diff --staged
+
+git commit -m "feat: add initial project files"
+
+git log
+
+git log --oneline
+echo 'print("Version 2 - updated output")' >> main.py
+
+git diff main.py
+
+git add main.py
+
+git commit -m "fix: update output message in main.py"
+echo '' >> README.md
+
+echo '## Description' >> README.md
+
+echo 'CSE103 lab repository - LAB 3.' >> README.md
+
+git add README.md
+
+git commit -m "docs: add description section to README"
+
+git log --oneline
+git diff HEAD~1 HEAD
+git show COMMIT_HASH
+git show --stat COMMIT_HASH
